@@ -1,4 +1,3 @@
-/* eslint-disable antfu/no-top-level-await */
 import type { Browser, BrowserContextOptions, Page, Response } from 'playwright'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'

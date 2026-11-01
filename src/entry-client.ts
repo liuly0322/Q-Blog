@@ -1,4 +1,3 @@
-/* eslint-disable antfu/no-top-level-await */
 import { createSiteApp } from './app'
 import { setSummary } from './composables/useSummary'
 import nprogress from './modules/nprogress'
