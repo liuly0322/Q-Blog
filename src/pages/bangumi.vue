@@ -57,9 +57,7 @@ function isInView(el: HTMLElement) {
           :src="`https://api.liuly.moe/image/${anime.subject.images.medium}`"
           :alt="anime.subject.name"
           class="rounded-lg"
-          width="130"
-          height="182"
-          style="height: 182px; object-fit: cover;"
+          style="width: 130px; height: 182px; object-fit: cover;"
         >
       </a>
 
