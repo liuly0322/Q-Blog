@@ -160,14 +160,18 @@ NFA 可以看成数个（进程？）同时在活跃。假设 NFA 有 $N$ 个状
 
 那只要给出 DFA 到正则表达式的转换算法就可以了。上课的算法是引入 GNFA，然后消除状态的算法。这里的观察是，我们可以不采用 GNFA。
 
-> 完整的想法可以参考 [Brzozowski algebraic method](https://cs.stackexchange.com/a/2392)，下面给出一个直观的理解。
+> 下面用 Kleene 算法来做。和 Floyd 算法类似，我们每次多允许一个状态作为路径的中间结点（可以参考 [Transitive closure method](https://cs.stackexchange.com/a/2395)）。
 
-将 DFA 的所有状态标号为 $1, 2, \cdots, n$，那么我们可以令 `R[k][i][j]` 表示一个能判定所有从 $i$ 状态到 $j$ 状态，并且中间经过结点（不包括 $i$ 和 $j$）的下标最大为 $k$ 的正则表达式。
+将 DFA 的所有状态标号为 $1, 2, \cdots, n$，那么我们可以令 `R[k][i][j]` 表示一个能判定所有从 $i$ 状态到 $j$ 状态，并且中间经过的结点（不计路径的起点和终点）的下标都不超过 $k$ 的正则表达式。
 
-按照定义：
+先考虑不经过任何中间结点的情况。记 $D_{ij}$ 为从 $i$ 一步走到 $j$ 的所有字符的并（没有这样的字符时取 $\varnothing$）。如果 $i=j$，还可以一步都不走，所以有：
 
 $$
-R[0][i][j] = \bigcup_{a \in \Sigma, \delta(i, a) = j} a
+R[0][i][j] =
+\begin{cases}
+D_{ij} \cup \{\varepsilon\} & i = j \\
+D_{ij} & i \ne j
+\end{cases}
 $$
 
 递推关系：
@@ -213,7 +217,7 @@ $i$ 和 $j$ 作为字符串下标，我们把 $s$ 分成三部分：$s = xyz$：
 
 - $x = s[0: i]$；
 - $y = s[i: j]$；
-- $z = s[j: n]$。
+- $z = s[j:]$。
 
 由 $s \in A$ 得 $\forall k \ge 0, xy^kz \in A$。
 
@@ -267,16 +271,16 @@ $$
 具体细节：
 
 - 起始变量 $S$ 不允许出现在右部。所以补充新的起始变量 $S' \to S$；
-- 消除 $A \to \varepsilon$。我们想把这个产生式消除，就要把 $\varepsilon$ 传播掉。需要传播的产生式一定是 $A$ 在右侧。考虑 **所有** 的 $R \to uAv$：
+- 消除 $A \to \varepsilon$（$A \ne S'$）。我们想把这个产生式消除，就要把 $\varepsilon$ 传播掉。需要传播的产生式一定是 $A$ 在右侧。考虑 **所有** 的 $R \to uAv$：
   - 消除 $A \to \varepsilon$；
-  - 若 $u$ 或 $v$ 不是空串，则 **增加** $R \to uv$；
+  - 若 $u$ 或 $v$ 不是空串，则 **增加** $R \to uv$。如果右侧有多个 $A$，要考虑同时去掉其中任意多个的情况（若删空则按下一条处理）；
   - 若 $u$ 和 $v$ 都是空串，则 **增加** $R \to \varepsilon$，除非 $R \to \varepsilon$ 已经被消除过；
-  - 直到没有 $\varepsilon$ 产生式为止；
+  - 直到除 $S' \to \varepsilon$ 外没有其他 $\varepsilon$ 产生式为止。这样，恰好在原文法能推出空串时，新起始变量也能推出空串；
 - 消除 $A \to B$。这次的思路是把 $B$ 短路掉。考虑 **所有** 的 $B \to u$：
   - 消除 $A \to B$；
   - **增加** $A \to u$，除非 $A \to u$ 已经被消除过（例如 $u = C$，但之前消除过 $A \to C$）；
   - 直到没有 $A \to B$ 产生式为止；
-- 此时任意产生式 $A \to u$，$|u| \ge 2$。转换到 CNF 是 trivial 的。
+- 此时还不符合 CNF 的产生式 $A \to u$ 都满足 $|u| \ge 2$，按前面的方法转换即可。
 
 ### PDA
 

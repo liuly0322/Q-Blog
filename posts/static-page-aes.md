@@ -32,7 +32,9 @@ tocbot: true
 
 ### 引入 AES 加密
 
-想要在静态页面使用 AES 加密，可以直接使用谷歌开发的一个纯 JavaScript 的加密算法类库：**crypto-js** 。
+想要在静态页面使用 AES 加密，可以使用最初由 Jeff Mott 开发的纯 JavaScript 加密库 **crypto-js**。
+
+> 更新：[CryptoJS 已停止维护](https://github.com/brix/crypto-js#discontinued)。新项目建议使用浏览器原生的 [Web Crypto API](https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Crypto_API)。
 
 引入：
 
